@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arsip Dr. Radjiman Wedyodiningrat</title>
+    <style>
+        /* TEMA WARNA COKELAT PASTEL & ESTETIK */
+        :root {
+            --bg-color: #fdf5e6;
+            --pastel-brown: #d7ccc8;
+            --dark-brown: #5d4037;
+            --accent: #8d6e63;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'serif', 'Georgia', Times New Roman;
+            background-color: var(--bg-color);
+            color: var(--dark-brown);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* LOGIN & REGISTER SECTION */
+        #auth-container {
+            max-width: 400px;
+            margin: 50px auto;
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: 1px solid var(--pastel-brown);
+        }
+
+        .hidden { display: none; }
+
+        h2 { text-align: center; color: var(--dark-brown); text-transform: uppercase; letter-spacing: 2px; }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid var(--pastel-brown);
+            border-radius: 8px;
+            box-sizing: border-box;
+            background: #fafafa;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: var(--dark-brown);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover { background: var(--accent); }
+
+        /* MAIN CONTENT SECTION */
+        header {
+            background: var(--dark-brown);
+            color: var(--white);
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            background: var(--accent);
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        nav a { color: white; text-decoration: none; font-size: 14px; cursor: pointer; }
+
+        .container { padding: 20px; max-width: 800px; margin: auto; flex-grow: 1; }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .img-placeholder {
+            width: 100%;
+            height: 250px;
+            background: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .img-placeholder img { width: 100%; height: 100%; object-fit: cover; }
+
+        .stats-bar { display: flex; gap: 15px; margin-top: 15px; border-top: 1px solid #eee; padding-top: 10px; }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: var(--dark-brown);
+            color: var(--pastel-brown);
+            font-size: 12px;
+            margin-top: auto;
+        }
+
+        /* ADMIN PANEL */
+        .admin-only { border: 2px dashed var(--accent); padding: 10px; margin-top: 10px; background: #fff8f0; }
+    </style>
+</head>
+<body>
+
+    <div id="auth-page">
+        <div id="auth-container">
+            <div id="login-form">
+                <h2>Login</h2>
+                <input type="text" id="login-user" placeholder="Username">
+                <input type="password" id="login-pass" placeholder="Password">
+                <button onclick="prosesLogin()">Masuk</button>
+                <p style="text-align:center; font-size: 13px;">Belum punya akun? <a href="#" onclick="toggleAuth()">Klik Register</a></p>
+            </div>
+
+            <div id="register-form" class="hidden">
+                <h2>Register Pengunjung</h2>
+                <input type="text" id="reg-nama" placeholder="Nama Lengkap">
+                <select id="reg-gender">
+                    <option value="Laki-laki">Laki-laki</option>
+                    <option value="Perempuan">Perempuan</option>
+                </select>
+                <input type="email" id="reg-email" placeholder="Email">
+                <input type="number" id="reg-hp" placeholder="No HP">
+                <button onclick="prosesRegister()">Simpan & Dapatkan Akses</button>
+                <p style="text-align:center; font-size: 13px;"><a href="#" onclick="toggleAuth()">Kembali ke Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="main-web" class="hidden">
+        <header>
+            <h1>DR. RADJIMAN WEDYODININGRAT</h1>
+            <p>Sejarah Pejuang & Ketua BPUPKI</p>
+        </header>
+
+        <nav>
+            <a onclick="showSection('home')">Beranda</a>
+            <a onclick="showSection('profile')">Profil Admin</a>
+            <a onclick="logout()" style="color: #ffcfcf;">Logout</a>
+        </nav>
+
+        <div class="container">
+            <div id="sec-home">
+                <div class="card">
+                    <div class="img-placeholder">
+                        <img src="radj.jpg" alt="Foto Dr. Radjiman">
+                    </div>
+                    <h3 id="post-title">Biografi Dr. Radjiman</h3>
+                    <p id="post-content">Dr. KRT Radjiman Wedyodiningrat (1879-1952) adalah tokoh kedokteran dan salah satu pendiri Republik Indonesia. Beliau dikenal sebagai ketua BPUPKI.</p>
+                    
+                    <div class="stats-bar">
+                        <span onclick="addLike()" style="cursor:pointer">💕 <span id="like-count">0</span> Like</span>
+                        <span onclick="shareWeb()" style="cursor:pointer">🔗 Share</span>
+                    </div>
+
+                    <div id="admin-tools" class="admin-only hidden">
+                        <small><b>Admin Panel:</b></small><br>
+                        <button onclick="editKonten()" style="width:auto; padding:5px 10px; margin-top:5px;">Edit Konten</button>
+                        <p>Pengunjung Hari Ini: <span id="visitor-count">124</span></p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Komentar Pengunjung</h3>
+                    <div id="comment-list" style="font-style: italic; font-size: 14px; color: #777;">Belum ada komentar...</div>
+                    <hr>
+                    <input type="text" id="comment-input" placeholder="Tulis komentar...">
+                    <button onclick="kirimKomentar()" style="width: auto;">Kirim</button>
+                </div>
+            </div>
+
+            <div id="sec-profile" class="hidden">
+                <div class="card" style="text-align: center;">
+                    <div style="width:120px; height:120px; border-radius:50%; background:#ddd; margin:auto; overflow:hidden;">
+                         <img src="rei.jpg" alt="Foto Reisiya" style="width:100%; height:100%; object-fit:cover;">
+                    </div>
+                    <h2>Profil Admin</h2>
+                    <p><b>Nama:</b> Reisiya Kania</p>
+                    <p><b>Jenis Kelamin:</b> Perempuan</p>
+                    <p><b>Kelas:</b> [Isi Kelas Anda]</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            Created by reisiya 02
+        </footer>
+    </div>
+
+    <script>
+        // LOGIKA INTERAKTIF
+        let currentUser = null;
+        let role = 'visitor';
+
+        function toggleAuth() {
+            document.getElementById('login-form').classList.toggle('hidden');
+            document.getElementById('register-form').classList.toggle('hidden');
+        }
+
+        function prosesLogin() {
+            const u = document.getElementById('login-user').value;
+            const p = document.getElementById('login-pass').value;
+
+            // Logika Admin
+            if(u === "reisiya kania" && p === "reisiya1602") {
+                role = 'admin';
+                alert("Selamat datang Admin Reisiya!");
+                masukKeWeb();
+            } else {
+                // Logika Visitor (Cek LocalStorage)
+                let savedUser = localStorage.getItem('user_' + u);
+                if(savedUser && p === u + "02") {
+                    role = 'visitor';
+                    alert("Selamat datang, " + u);
+                    masukKeWeb();
+                } else {
+                    alert("Username atau Password salah!");
+                }
+            }
+        }
+
+        function prosesRegister() {
+            const nama = document.getElementById('reg-nama').value;
+            if(!nama) return alert("Isi nama dulu!");
+            
+            // Simpan data ke browser
+            localStorage.setItem('user_' + nama, nama);
+            alert("Berhasil! Login dengan\nUsername: " + nama + "\nPass: " + nama + "02");
+            toggleAuth();
+        }
+
+        function masukKeWeb() {
+            document.getElementById('auth-page').classList.add('hidden');
+            document.getElementById('main-web').classList.remove('hidden');
+            if(role === 'admin') {
+                document.getElementById('admin-tools').classList.remove('hidden');
+            }
+        }
+
+        function showSection(sec) {
+            document.getElementById('sec-home').classList.add('hidden');
+            document.getElementById('sec-profile').classList.add('hidden');
+            document.getElementById('sec-' + sec).classList.remove('hidden');
+        }
+
+        function addLike() {
+            let count = document.getElementById('like-count').innerText;
+            document.getElementById('like-count').innerText = parseInt(count) + 1;
+        }
+
+        function shareWeb() {
+            alert("Link web disalin! Siap dibagikan.");
+        }
+
+        function kirimKomentar() {
+            const msg = document.getElementById('comment-input').value;
+            if(msg) {
+                document.getElementById('comment-list').innerHTML += "<div><b>User:</b> " + msg + "</div>";
+                document.getElementById('comment-input').value = "";
+            }
+        }
+
+        function editKonten() {
+            const newTitle = prompt("Masukkan Judul Baru:");
+            const newContent = prompt("Masukkan Isi Konten Baru:");
+            if(newTitle) document.getElementById('post-title').innerText = newTitle;
+            if(newContent) document.getElementById('post-content').innerText = newContent;
+        }
+
+        function logout() {
+            location.reload();
+        }
+    </script>
+</body>
+</html
